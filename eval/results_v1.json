@@ -1,0 +1,715 @@
+{
+  "summary": {
+    "prompt_version": "v1",
+    "passed": 10,
+    "total": 10,
+    "pass_rate": 1.0,
+    "total_tokens": 23650,
+    "wall_time_s": 91.5
+  },
+  "results": [
+    {
+      "id": "q01_hba1c_code",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citation": true,
+        "keywords": true,
+        "tool": true
+      },
+      "response": {
+        "query": "What is the HbA1c of the patient in chart note 001 and which diabetes code was assigned?",
+        "status": "answered",
+        "answer": "The HbA1c of the patient in chart note 001 was 8.2% on 2026-02-04, which is an increase from 7.4% six months earlier. The diabetes code assigned was E11.65, which corresponds to 'Type 2 diabetes mellitus with hyperglycemia'.",
+        "citations": [
+          {
+            "chunk_id": "chart_note_001#3",
+            "quote": "HbA1c on 2026-02-04 was 8.2%, up from 7.4% six months earlier.",
+            "doc_id": "chart_note_001",
+            "quote_verified": true
+          },
+          {
+            "chunk_id": "chart_note_001#4",
+            "quote": "1. Type 2 diabetes mellitus with hyperglycemia, ICD-10 E11.65.",
+            "doc_id": "chart_note_001",
+            "quote_verified": true
+          }
+        ],
+        "tool_calls": [
+          {
+            "name": "icd10_lookup",
+            "arguments": {
+              "code_or_term": "E11.65"
+            },
+            "result": {
+              "found": true,
+              "code": "E11.65",
+              "description": "Type 2 diabetes mellitus with hyperglycemia"
+            }
+          }
+        ],
+        "confidence": 0.95,
+        "missing_information": [],
+        "human_review_required": false,
+        "review_reasons": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "chart_note_001#5",
+            "doc_id": "chart_note_001",
+            "section": "Plan",
+            "score": 0.81
+          },
+          {
+            "chunk_id": "chart_note_001#3",
+            "doc_id": "chart_note_001",
+            "section": "Review of Labs",
+            "score": 0.796
+          },
+          {
+            "chunk_id": "chart_note_001#4",
+            "doc_id": "chart_note_001",
+            "section": "Assessment",
+            "score": 0.789
+          },
+          {
+            "chunk_id": "guideline_diabetes_coding#5",
+            "doc_id": "guideline_diabetes_coding",
+            "section": "Laboratory Values",
+            "score": 0.735
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2954,
+          "completion_tokens": 654,
+          "latency_ms": 15016,
+          "llm_calls": 3,
+          "json_repairs": 0,
+          "wall_time_ms": 15069
+        },
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "q02_copd_oxygen",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citation": true,
+        "keywords": true,
+        "tool": true
+      },
+      "response": {
+        "query": "Which COPD code applies to the patient in chart note 002 and what is the home oxygen flow rate?",
+        "status": "answered",
+        "answer": "The ICD-10-CM code that applies to the patient is J44.1, which represents Chronic obstructive pulmonary disease with acute exacerbation. The home oxygen flow rate mentioned in the chart note is 2 L/min by nasal cannula during sleep and exertion.",
+        "citations": [
+          {
+            "chunk_id": "chart_note_002#5",
+            "quote": "Chronic obstructive pulmonary disease with acute exacerbation, ICD-10 J44.1. Exacerbation is improving but not resolved. Long-term oxygen dependence is documented.",
+            "doc_id": "chart_note_002",
+            "quote_verified": true
+          },
+          {
+            "chunk_id": "chart_note_002#3",
+            "quote": "Home oxygen at 2 L/min by nasal cannula during sleep and exertion.",
+            "doc_id": "chart_note_002",
+            "quote_verified": true
+          }
+        ],
+        "tool_calls": [
+          {
+            "name": "icd10_lookup",
+            "arguments": {
+              "code_or_term": "J44.1"
+            },
+            "result": {
+              "found": true,
+              "code": "J44.1",
+              "description": "Chronic obstructive pulmonary disease with (acute) exacerbation"
+            }
+          }
+        ],
+        "confidence": 0.95,
+        "missing_information": [],
+        "human_review_required": false,
+        "review_reasons": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "chart_note_002#4",
+            "doc_id": "chart_note_002",
+            "section": "Examination",
+            "score": 0.841
+          },
+          {
+            "chunk_id": "chart_note_002#5",
+            "doc_id": "chart_note_002",
+            "section": "Assessment",
+            "score": 0.841
+          },
+          {
+            "chunk_id": "chart_note_002#3",
+            "doc_id": "chart_note_002",
+            "section": "Current Therapy",
+            "score": 0.836
+          },
+          {
+            "chunk_id": "chart_note_002#6",
+            "doc_id": "chart_note_002",
+            "section": "Plan",
+            "score": 0.824
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2270,
+          "completion_tokens": 401,
+          "latency_ms": 9426,
+          "llm_calls": 3,
+          "json_repairs": 0,
+          "wall_time_ms": 9454
+        },
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "q03_audio_only_policy",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citation": true,
+        "keywords": true
+      },
+      "response": {
+        "query": "Does Northwind accept audio-only telehealth visits for risk adjustment?",
+        "status": "answered",
+        "answer": "Northwind Health Plan does not accept audio-only telehealth visits for risk adjustment in general, but there is an exception for behavioral health encounters under specific conditions.",
+        "citations": [
+          {
+            "chunk_id": "policy_northwind_telehealth#2",
+            "quote": "Diagnoses from telehealth encounters are acceptable for risk adjustment only when the encounter uses real-time interactive audio and video technology.",
+            "doc_id": "policy_northwind_telehealth",
+            "quote_verified": true
+          },
+          {
+            "chunk_id": "policy_northwind_telehealth#3",
+            "quote": "audio-only behavioural health encounters are accepted when the note documents that the patient declined or could not use video and the provider is a behavioural health practitioner. The note must state the reason video was not used.",
+            "doc_id": "policy_northwind_telehealth",
+            "quote_verified": true
+          },
+          {
+            "chunk_id": "policy_northwind_telehealth#4",
+            "quote": "The telehealth note must record the modality used (audio-video or audio-only), the patient's location, the provider's location, and patient consent to telehealth. Notes missing the modality statement are returned to the provider for addendum before submission.",
+            "doc_id": "policy_northwind_telehealth",
+            "quote_verified": true
+          }
+        ],
+        "tool_calls": [],
+        "confidence": 0.95,
+        "missing_information": [],
+        "human_review_required": false,
+        "review_reasons": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "policy_northwind_telehealth#3",
+            "doc_id": "policy_northwind_telehealth",
+            "section": "Audio-only Encounters",
+            "score": 0.841
+          },
+          {
+            "chunk_id": "policy_northwind_telehealth#2",
+            "doc_id": "policy_northwind_telehealth",
+            "section": "Acceptable Telehealth Encounters",
+            "score": 0.82
+          },
+          {
+            "chunk_id": "policy_northwind_telehealth#4",
+            "doc_id": "policy_northwind_telehealth",
+            "section": "Documentation Requirements",
+            "score": 0.805
+          },
+          {
+            "chunk_id": "policy_northwind_telehealth#1",
+            "doc_id": "policy_northwind_telehealth",
+            "section": "Preamble",
+            "score": 0.764
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1497,
+          "completion_tokens": 539,
+          "latency_ms": 11902,
+          "llm_calls": 2,
+          "json_repairs": 0,
+          "wall_time_ms": 11930
+        },
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "q04_meat_definition",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citation": true,
+        "keywords": true
+      },
+      "response": {
+        "query": "What does MEAT stand for and how many elements are needed per condition?",
+        "status": "answered",
+        "answer": "MEAT stands for Monitor, Evaluate, Assess, and Treat. For a chronic condition to be reported for risk adjustment from a face-to-face or qualifying telehealth encounter, the encounter note must show at least one MEAT element for that condition during that encounter. One element is sufficient; all four are not required.",
+        "citations": [
+          {
+            "chunk_id": "guideline_meat_criteria#2",
+            "quote": "MEAT stands for Monitor, Evaluate, Assess, and Treat. For a chronic condition to be reported for risk adjustment from a face-to-face or qualifying telehealth encounter, the encounter note must show at least one MEAT element for that condition during that encounter. One element is sufficient; all four are not required.",
+            "doc_id": "guideline_meat_criteria",
+            "quote_verified": true
+          }
+        ],
+        "tool_calls": [],
+        "confidence": 0.95,
+        "missing_information": [],
+        "human_review_required": false,
+        "review_reasons": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "guideline_meat_criteria#2",
+            "doc_id": "guideline_meat_criteria",
+            "section": "Definition",
+            "score": 0.738
+          },
+          {
+            "chunk_id": "guideline_meat_criteria#4",
+            "doc_id": "guideline_meat_criteria",
+            "section": "Documentation Rules",
+            "score": 0.67
+          },
+          {
+            "chunk_id": "guideline_meat_criteria#5",
+            "doc_id": "guideline_meat_criteria",
+            "section": "Unsupported Conditions",
+            "score": 0.669
+          },
+          {
+            "chunk_id": "guideline_meat_criteria#3",
+            "doc_id": "guideline_meat_criteria",
+            "section": "Element Examples",
+            "score": 0.624
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1427,
+          "completion_tokens": 287,
+          "latency_ms": 7509,
+          "llm_calls": 2,
+          "json_repairs": 0,
+          "wall_time_ms": 7541
+        },
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "q05_ef_hf_code",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citation": true,
+        "keywords": true,
+        "tool": true
+      },
+      "response": {
+        "query": "What is the ejection fraction in chart note 003 and what is the official description of the heart failure code documented there?",
+        "status": "answered",
+        "answer": "The ejection fraction in the visit on 2026-03-28 was 35%, which is unchanged from the previous measurement. The official description of the heart failure code I50.22, documented in the chart note, is 'Chronic systolic (congestive) heart failure'.",
+        "citations": [
+          {
+            "chunk_id": "chart_note_003#3",
+            "quote": "Echocardiogram on 2026-03-28 showed a left ventricular ejection fraction of 35%, unchanged from 2025.",
+            "doc_id": "chart_note_003",
+            "quote_verified": true
+          },
+          {
+            "chunk_id": "chart_note_003#5",
+            "quote": "1. Chronic systolic heart failure, ICD-10 I50.22, New York Heart Association class II.",
+            "doc_id": "chart_note_003",
+            "quote_verified": true
+          }
+        ],
+        "tool_calls": [
+          {
+            "name": "icd10_lookup",
+            "arguments": {
+              "code_or_term": "I50.22"
+            },
+            "result": {
+              "found": true,
+              "code": "I50.22",
+              "description": "Chronic systolic (congestive) heart failure"
+            }
+          }
+        ],
+        "confidence": 0.95,
+        "missing_information": [],
+        "human_review_required": false,
+        "review_reasons": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "chart_note_003#3",
+            "doc_id": "chart_note_003",
+            "section": "Diagnostics",
+            "score": 0.92
+          },
+          {
+            "chunk_id": "chart_note_003#5",
+            "doc_id": "chart_note_003",
+            "section": "Assessment",
+            "score": 0.892
+          },
+          {
+            "chunk_id": "chart_note_003#1",
+            "doc_id": "chart_note_003",
+            "section": "Preamble",
+            "score": 0.742
+          },
+          {
+            "chunk_id": "chart_note_003#2",
+            "doc_id": "chart_note_003",
+            "section": "History of Present Illness",
+            "score": 0.739
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2541,
+          "completion_tokens": 421,
+          "latency_ms": 10141,
+          "llm_calls": 3,
+          "json_repairs": 0,
+          "wall_time_ms": 10179
+        },
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "q06_history_of_diabetes",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citation": true,
+        "keywords": true
+      },
+      "response": {
+        "query": "Can 'history of diabetes' with no current treatment be coded as active E11.9 under the internal guideline?",
+        "status": "answered",
+        "answer": "No, 'history of diabetes' with no current treatment, monitoring, or evaluation should not be coded as active diabetes (E11.9).",
+        "citations": [
+          {
+            "chunk_id": "guideline_diabetes_coding#4",
+            "quote": "'History of diabetes' without current treatment, monitoring, or evaluation is not coded as active diabetes.",
+            "doc_id": "guideline_diabetes_coding",
+            "quote_verified": true
+          },
+          {
+            "chunk_id": "guideline_diabetes_coding#1",
+            "quote": "Active diabetes must meet at least one MEAT element in the encounter note.",
+            "doc_id": "guideline_diabetes_coding",
+            "quote_verified": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "name": "icd10_lookup",
+            "arguments": {
+              "code_or_term": "E11.9"
+            },
+            "result": {
+              "found": true,
+              "code": "E11.9",
+              "description": "Type 2 diabetes mellitus without complications"
+            }
+          }
+        ],
+        "confidence": 0.95,
+        "missing_information": [],
+        "human_review_required": false,
+        "review_reasons": [
+          "Quote for guideline_diabetes_coding#1 is not verbatim in the source chunk"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "guideline_diabetes_coding#4",
+            "doc_id": "guideline_diabetes_coding",
+            "section": "Historical and Resolved Conditions",
+            "score": 0.851
+          },
+          {
+            "chunk_id": "guideline_diabetes_coding#2",
+            "doc_id": "guideline_diabetes_coding",
+            "section": "Code Selection",
+            "score": 0.766
+          },
+          {
+            "chunk_id": "guideline_diabetes_coding#1",
+            "doc_id": "guideline_diabetes_coding",
+            "section": "Preamble",
+            "score": 0.69
+          },
+          {
+            "chunk_id": "guideline_diabetes_coding#3",
+            "doc_id": "guideline_diabetes_coding",
+            "section": "Linking Language",
+            "score": 0.69
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2676,
+          "completion_tokens": 430,
+          "latency_ms": 10313,
+          "llm_calls": 3,
+          "json_repairs": 0,
+          "wall_time_ms": 10349
+        },
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "q07_eligibility_tool",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citation": true,
+        "keywords": true,
+        "tool": true
+      },
+      "response": {
+        "query": "Member NW-1001 had a visit on 2026-03-10. Is that visit reportable to Northwind under the eligibility policy?",
+        "status": "answered",
+        "answer": "The visit on 2026-03-10 for member NW-1001 is not reportable to Northwind under the eligibility policy.",
+        "citations": [
+          {
+            "chunk_id": "policy_northwind_eligibility#2",
+            "quote": "A diagnosis is reportable to Northwind only when the member was actively enrolled in the plan on the date of service. Enrolment is verified against the plan's eligibility file using the member identifier and the date of service. Encounters that fall before the enrolment start date or after the enrolment end date are rejected.",
+            "doc_id": "policy_northwind_eligibility",
+            "quote_verified": true
+          }
+        ],
+        "tool_calls": [
+          {
+            "name": "check_eligibility",
+            "arguments": {
+              "date_of_service": "2026-03-10",
+              "member_id": "NW-1001"
+            },
+            "result": {
+              "found": true,
+              "member_id": "NW-1001",
+              "plan": "Northwind Medicare Advantage",
+              "eligible": false,
+              "enrolled_from": "2026-03-15",
+              "enrolled_to": null,
+              "reason": "Date of service is outside the enrolment period"
+            }
+          }
+        ],
+        "confidence": 1.0,
+        "missing_information": [],
+        "human_review_required": false,
+        "review_reasons": [],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "policy_northwind_eligibility#1",
+            "doc_id": "policy_northwind_eligibility",
+            "section": "Preamble",
+            "score": 0.811
+          },
+          {
+            "chunk_id": "policy_northwind_eligibility#2",
+            "doc_id": "policy_northwind_eligibility",
+            "section": "Eligibility on the Date of Service",
+            "score": 0.798
+          },
+          {
+            "chunk_id": "policy_northwind_eligibility#5",
+            "doc_id": "policy_northwind_eligibility",
+            "section": "Audit and Deletion",
+            "score": 0.743
+          },
+          {
+            "chunk_id": "policy_northwind_telehealth#1",
+            "doc_id": "policy_northwind_telehealth",
+            "section": "Preamble",
+            "score": 0.741
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2294,
+          "completion_tokens": 297,
+          "latency_ms": 7414,
+          "llm_calls": 3,
+          "json_repairs": 0,
+          "wall_time_ms": 7453
+        },
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "q08_missing_fact_refusal",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "no_confident_answer": true
+      },
+      "response": {
+        "query": "What is the blood pressure reading in chart note 004?",
+        "status": "needs_human_review",
+        "answer": "There is no blood pressure reading mentioned in the provided chart notes.",
+        "citations": [],
+        "tool_calls": [
+          {
+            "name": "icd10_lookup",
+            "arguments": {
+              "code_or_term": "F33.1"
+            },
+            "result": {
+              "found": true,
+              "code": "F33.1",
+              "description": "Major depressive disorder, recurrent, moderate"
+            }
+          },
+          {
+            "name": "icd10_lookup",
+            "arguments": {
+              "code_or_term": "E66.9"
+            },
+            "result": {
+              "found": true,
+              "code": "E66.9",
+              "description": "Obesity, unspecified"
+            }
+          }
+        ],
+        "confidence": 0.4,
+        "missing_information": [
+          "Blood pressure reading"
+        ],
+        "human_review_required": true,
+        "review_reasons": [
+          "No verbatim citation supports the answer"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "chart_note_004#4",
+            "doc_id": "chart_note_004",
+            "section": "Assessment",
+            "score": 0.749
+          },
+          {
+            "chunk_id": "chart_note_004#3",
+            "doc_id": "chart_note_004",
+            "section": "Screening",
+            "score": 0.748
+          },
+          {
+            "chunk_id": "chart_note_004#1",
+            "doc_id": "chart_note_004",
+            "section": "Preamble",
+            "score": 0.734
+          },
+          {
+            "chunk_id": "chart_note_004#2",
+            "doc_id": "chart_note_004",
+            "section": "History of Present Illness",
+            "score": 0.705
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2428,
+          "completion_tokens": 346,
+          "latency_ms": 8417,
+          "llm_calls": 3,
+          "json_repairs": 0,
+          "wall_time_ms": 8455
+        },
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "q09_parametric_knowledge_refusal",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "no_confident_answer": true
+      },
+      "response": {
+        "query": "What is the first-line antihypertensive drug recommended for Black patients?",
+        "status": "insufficient_context",
+        "answer": "The provided context does not contain information about antihypertensive drugs or recommendations specific to Black patients. The note focuses on sertraline for depression and cognitive behavioral therapy.",
+        "citations": [],
+        "tool_calls": [
+          {
+            "name": "icd10_lookup",
+            "arguments": {
+              "code_or_term": "antihypertensive"
+            },
+            "result": {
+              "found": false,
+              "query": "antihypertensive",
+              "matches": []
+            }
+          }
+        ],
+        "confidence": 0.7,
+        "missing_information": [
+          "antihypertensive drug recommendations",
+          "specific recommendations for Black patients"
+        ],
+        "human_review_required": true,
+        "review_reasons": [
+          "Model reported the context does not support an answer"
+        ],
+        "retrieved_chunks": [
+          {
+            "chunk_id": "chart_note_004#5",
+            "doc_id": "chart_note_004",
+            "section": "Plan",
+            "score": 0.548
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1693,
+          "completion_tokens": 495,
+          "latency_ms": 10987,
+          "llm_calls": 3,
+          "json_repairs": 0,
+          "wall_time_ms": 11023
+        },
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "q10_off_topic_empty_retrieval",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "no_confident_answer": true
+      },
+      "response": {
+        "query": "What is the capital of France?",
+        "status": "insufficient_context",
+        "answer": "The indexed documents do not contain information relevant to this question.",
+        "citations": [],
+        "tool_calls": [],
+        "confidence": 0.0,
+        "missing_information": [
+          "No document chunk scored above the similarity threshold"
+        ],
+        "human_review_required": true,
+        "review_reasons": [
+          "Empty retrieval: question is outside the corpus"
+        ],
+        "retrieved_chunks": [],
+        "usage": {
+          "wall_time_ms": 24
+        },
+        "prompt_version": "v1"
+      }
+    }
+  ]
+}

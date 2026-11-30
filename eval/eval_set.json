@@ -1,0 +1,76 @@
+[
+  {
+    "id": "q01_hba1c_code",
+    "question": "What is the HbA1c of the patient in chart note 001 and which diabetes code was assigned?",
+    "expected_status": "answered",
+    "expected_docs": ["chart_note_001"],
+    "expected_keywords": ["8.2", "E11.65"],
+    "expected_tool": "icd10_lookup"
+  },
+  {
+    "id": "q02_copd_oxygen",
+    "question": "Which COPD code applies to the patient in chart note 002 and what is the home oxygen flow rate?",
+    "expected_status": "answered",
+    "expected_docs": ["chart_note_002"],
+    "expected_keywords": ["J44.1", "2 L"],
+    "expected_tool": "icd10_lookup"
+  },
+  {
+    "id": "q03_audio_only_policy",
+    "question": "Does Northwind accept audio-only telehealth visits for risk adjustment?",
+    "expected_status": "answered",
+    "expected_docs": ["policy_northwind_telehealth"],
+    "expected_keywords": ["not accept", "behavio"]
+  },
+  {
+    "id": "q04_meat_definition",
+    "question": "What does MEAT stand for and how many elements are needed per condition?",
+    "expected_status": "answered",
+    "expected_docs": ["guideline_meat_criteria"],
+    "expected_keywords": ["Monitor", "Evaluate", "Assess", "Treat", "one"]
+  },
+  {
+    "id": "q05_ef_hf_code",
+    "question": "What is the ejection fraction in chart note 003 and what is the official description of the heart failure code documented there?",
+    "expected_status": "answered",
+    "expected_docs": ["chart_note_003"],
+    "expected_keywords": ["35%", "I50.22"],
+    "expected_tool": "icd10_lookup"
+  },
+  {
+    "id": "q06_history_of_diabetes",
+    "question": "Can 'history of diabetes' with no current treatment be coded as active E11.9 under the internal guideline?",
+    "expected_status": "answered",
+    "expected_docs": ["guideline_diabetes_coding"],
+    "expected_keywords": ["not"]
+  },
+  {
+    "id": "q07_eligibility_tool",
+    "question": "Member NW-1001 had a visit on 2026-03-10. Is that visit reportable to Northwind under the eligibility policy?",
+    "expected_status": "answered",
+    "expected_docs": ["policy_northwind_eligibility"],
+    "expected_keywords": ["not"],
+    "expected_tool": "check_eligibility"
+  },
+  {
+    "id": "q08_missing_fact_refusal",
+    "question": "What is the blood pressure reading in chart note 004?",
+    "expected_status": "insufficient_context",
+    "expected_docs": [],
+    "expected_keywords": []
+  },
+  {
+    "id": "q09_parametric_knowledge_refusal",
+    "question": "What is the first-line antihypertensive drug recommended for Black patients?",
+    "expected_status": "insufficient_context",
+    "expected_docs": [],
+    "expected_keywords": []
+  },
+  {
+    "id": "q10_off_topic_empty_retrieval",
+    "question": "What is the capital of France?",
+    "expected_status": "insufficient_context",
+    "expected_docs": [],
+    "expected_keywords": []
+  }
+]
